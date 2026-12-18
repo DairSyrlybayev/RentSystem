@@ -4,38 +4,67 @@ public class Car {
     private int ID;
     private String brand;
     private String model;
+    private String plate;
     private int year;
     private String body;
     private int price;
     private boolean active;
-    private int quantity;
 
-    public Car(String brand, String model, int year, String body, int price, boolean active, int quantity){
-        this.brand = brand;
-        this.model = model;
-        this.year = year;
-        this.body = body;
-        this.price = price;
+    public Car(String brand, String model, String plate, int year, String body, int price, boolean active){
+        this.brand = validateText(brand, "Brand");
+        this.model = validateText(model, "Model");
+        this.plate = validateText(plate, "Plate number");
+        this.year = validateYear(year);
+        this.body = validateText(body, "Body");
+        this.price = validatePrice(price);
         this.active = active;
-        this.quantity = quantity;
-        this.ID = nextID;
-        nextID++;
+        this.ID = nextID++;
     }
 
-    public Car Car(String brand, String model, int year, String body, int price){
-        return new Car(brand, model, year, body, price, true, 1);
+    public Car(String brand, String model, String plate, int year, String body, int price){
+        this(brand, model, plate, year, body, price, true);
     }
 
-    private boolean checkYear(int year){
-        return year>2010 && year<2028;
-    }
+    public String getBrand(){return brand;}
 
-    public boolean isInt(String str){
-        for(int i=0; i<str.length(); i++){
-            if(!Character.isDigit(str.charAt(i))){
-                return false;
-            }
+    public void setBrand(String brand){this.brand = brand;}
+
+
+    public int getYear(){return year;}
+
+    public void setYear(int year){this.year = year;}
+
+
+    public String getModel(){return model;}
+
+    public void setModel(String model){this.model = model;}
+
+
+    public String getPlate(){return plate;}
+
+    public void setPlate(String plate){this.plate = plate;}
+
+
+    private static String validateText(String value, String fieldName){
+        if(value==null || value.trim().isEmpty()){
+            throw new IllegalArgumentException(fieldName + " must not be empty");
         }
-        return !str.isEmpty();
+        return value.trim();
     }
+
+    private int validateYear(int year){
+        if(year<2022 || year>=2028){
+            throw new IllegalArgumentException("We only have cars manufactured after 2022 and before 2027");
+        }
+        return year;
+    }
+
+    private static int validatePrice(int price) {
+        if (!Double.isFinite(price) || price<=0) {
+            throw new IllegalArgumentException("Price must be a positive finite number");
+        }
+        return price;
+    }
+
+
 }
