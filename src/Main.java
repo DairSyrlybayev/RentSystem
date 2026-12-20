@@ -1,16 +1,17 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        Car Toyota_Camry = new Car("Toyota", "Camry", "707DDD04", 2026, "Sedan", 21_000_000);
+        Agency agency=new Agency(15);
 
-        Toyota_Camry.setActive(false);
+        System.out.println("Cars: "+agency.getCarCount());
 
-        System.out.println(Toyota_Camry.isActive());
+        Car car1 = new Car("Toyota","Camry","777DDD04",2024,"Sedan",15000);
+        Car car2 = new Car("BMW","X5","101AAA01",2025,"SUV",25000);
 
-        System.out.println(Toyota_Camry.toString());
+        agency.addCar(car1);
+        agency.addCar(car2);
 
+        System.out.println("Cars: "+agency.getCarCount());
+
+        agency.printAll();
     }
 }
